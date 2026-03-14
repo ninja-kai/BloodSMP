@@ -1,0 +1,168 @@
+# BloodSMP Configuration
+
+# Blood System
+blood:
+  starting-level: 0
+  max-level: 3
+  min-level: -3
+  max-withdraw: 3
+  min-after-withdraw: 0
+  drops-at-plus3: true
+
+# Red Blood
+red:
+  passive:
+    strength-level: 0
+  ability1:
+    cooldown: 120
+    damage-per-shot: 2.0
+    shot-count: 3
+    slowness-level: 1
+  ability2:
+    cooldown: 120
+    max-wait-minutes: 5
+    min-duration: 10
+    max-duration: 20
+
+# Blue Blood
+blue:
+  passive:
+    speed-level: 0
+    flow-state-cap: 0.1
+    flow-state-increment: 0.02
+    flow-state-blocks-per-increment: 10
+  ability1:
+    dash-distance: 10
+    damage: 4.0
+    cooldown: 90
+  ability2:
+    duration: 30
+    cooldown: 180
+    min-rolls: 2
+    max-rolls: 4
+
+# White Blood
+white:
+  passive:
+    absorb-chance: 0.10
+    absorb-reduction: 0.20
+    absorb-duration-minutes: 5
+  ability1:
+    min-stun-duration: 3
+    max-stun-duration: 5
+    range: 10
+    cooldown: 150
+  ability2:
+    # No cooldown - requires absorbed charge
+
+# Black Blood
+black:
+  passive:
+    charge-interval: 15
+    max-charges-base: 2
+    max-charges-plus2: 3
+    max-charges-plus3: 4
+    low-health-threshold: 4.0
+    low-health-chance: 0.20
+    heal-per-charge: 2.0
+  ability1:
+    wolf-duration: 10
+    cooldown: 120
+  ability2:
+    radius: 10
+    duration: 15
+    cooldown: 240
+
+# Green Blood
+green:
+  passive:
+    death-save-chance: 0.10
+  ability1:
+    range: 15
+    pull-strength: 1.5
+    poison-duration: 5
+    cooldown: 45
+  ability2:
+    radius: 12
+    wall-height: 4
+    duration: 60
+    thorn-damage: 2.0
+    thorn-range: 2.0
+    thorn-poison-duration: 3
+    cooldown: 300
+
+# Purple Blood
+purple:
+  passive:
+    phase-chance: 0.05
+  ability1:
+    range: 10
+    damage: 4.0
+    blindness-duration: 3
+    cooldown: 120
+  ability2:
+    radius: 10
+    duration: 30
+    pull-strength: 0.08
+    cooldown: 180
+
+# Spectral Blood
+spectral:
+  passive:
+    potion-duration-bonus: 0.25
+    healing-bonus: 0.50
+  ability1:
+    buff-duration: 20
+    cooldown: 120
+  ability2:
+    cooldown: 120
+
+# Blood Blade
+blade:
+  ability1:
+    range: 15
+    pull-strength: 1.5
+    cooldown: 30
+  ability2:
+    armor-ignore-percent: 0.35
+    cooldown: 60
+
+# Blood Mace
+mace:
+  chain:
+    max-chain: 3
+    dash-strength: 1.2
+    miss-cooldown: 20
+    slam-radius: 7
+    slam-damage: 6.0
+    hit-window: 3
+
+# Blood Axe
+axe:
+  ability1:
+    target-max-hearts: 8
+    user-max-hearts: 12
+    duration: 15
+    cooldown: 60
+  ability2:
+    heal-hits: 5
+    cooldown: 90
+
+# Blood Crossbow
+crossbow:
+  ability1:
+    health-scaling: 0.30
+    cooldown: 60
+
+# Last Immortal
+last-immortal:
+  enabled: true
+  mace-name: "Blood mace"
+
+# Messages
+messages:
+  blood-type-assigned: "&cYou have been blessed with &l%type% Blood&c!"
+  blood-gained: "&a+1 Blood &7(Now at %level%)"
+  blood-lost: "&c-1 Blood &7(Now at %level%)"
+  ability-unlocked: "&6You unlocked &e%ability%&6!"
+  on-cooldown: "&cAbility on cooldown! &7(%time%s remaining)"

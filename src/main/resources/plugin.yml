@@ -1,0 +1,68 @@
+name: BloodSMP
+version: 1.0.0
+main: com.bloodsmp.BloodSMP
+api-version: "1.21"
+description: Blood-themed SMP plugin with blood types, blood levels, and blood weapons
+
+commands:
+  blood:
+    description: Check your blood type and level
+    usage: /blood
+  withdraw:
+    description: Withdraw blood into an item
+    usage: /withdraw <amount>
+  setblood:
+    description: Set a player's blood level (admin)
+    usage: /setblood <player> <amount>
+    permission: bloodsmp.admin
+  setbloodtype:
+    description: Set a player's blood type (admin)
+    usage: /setbloodtype <player> <type>
+    permission: bloodsmp.admin
+  givebloodweapon:
+    description: Give a blood weapon (admin)
+    usage: /givebloodweapon <player> <weapon>
+    permission: bloodsmp.admin
+  givereroll:
+    description: Give a blood reroll item (admin)
+    usage: /givereroll <player>
+    permission: bloodsmp.admin
+  givebloodbottle:
+    description: Give a blood bottle item (admin)
+    usage: /givebloodbottle <player> [amount]
+    permission: bloodsmp.admin
+  trust:
+    description: Trust a player
+    usage: /trust <player>
+  untrust:
+    description: Untrust a player
+    usage: /untrust <player>
+  trustlist:
+    description: List trusted players
+    usage: /trustlist
+  bloodsmp:
+    description: BloodSMP admin command (reload config)
+    usage: /bloodsmp reload
+    permission: bloodsmp.config
+    aliases: [bsmp]
+  ability1:
+    description: Use your blood type's Ability 1
+    usage: /ability1
+  ability2:
+    description: Use your blood type's Ability 2/Ultimate
+    usage: /ability2
+  immortal:
+    description: Manage Last Immortal system (admin)
+    usage: /immortal <start|end|status|set|revoke|add|remove> [player]
+    permission: bloodsmp.immortal
+
+permissions:
+  bloodsmp.admin:
+    description: Access to admin commands
+    default: op
+  bloodsmp.config:
+    description: Access to config GUI
+    default: op
+  bloodsmp.immortal:
+    description: Access to immortal commands
+    default: op
