@@ -3,11 +3,6 @@ package com.bloodsmp.managers;
 import com.bloodsmp.BloodSMP;
 import org.bukkit.configuration.file.FileConfiguration;
 
-/**
- * Centralized config manager for core BloodSMP settings.
- * Blood type abilities and weapon configs are read directly from config.yml
- * by their respective classes.
- */
 public class ConfigManager {
 
     private final BloodSMP plugin;

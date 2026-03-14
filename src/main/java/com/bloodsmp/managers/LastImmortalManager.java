@@ -18,10 +18,6 @@ import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
-/**
- * Manages the Last Immortal system.
- * When only one player remains alive, they receive a Blood Mace.
- */
 public class LastImmortalManager implements Listener {
 
     private final BloodSMP plugin;
@@ -34,9 +30,6 @@ public class LastImmortalManager implements Listener {
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
     }
 
-    /**
-     * Start the Last Immortal game with all online players
-     */
     public void startGame() {
         if (!plugin.getConfigManager().isLastImmortalEnabled()) {
             return;
@@ -72,9 +65,6 @@ public class LastImmortalManager implements Listener {
         }
     }
 
-    /**
-     * End the game and remove immortal status
-     */
     public void endGame() {
         gameActive = false;
         activePlayers.clear();
@@ -97,9 +87,6 @@ public class LastImmortalManager implements Listener {
         );
     }
 
-    /**
-     * Check if a player is the current immortal
-     */
     public boolean isImmortal(Player player) {
         return (
             currentImmortal != null &&
@@ -107,9 +94,6 @@ public class LastImmortalManager implements Listener {
         );
     }
 
-    /**
-     * Revoke immortal status from a player
-     */
     public void revokeImmortal(Player player) {
         if (
             currentImmortal != null &&
@@ -131,32 +115,20 @@ public class LastImmortalManager implements Listener {
         }
     }
 
-    /**
-     * Set a player as the immortal
-     */
     public void setImmortal(Player player) {
         currentImmortal = player.getUniqueId();
         giveImmortalRewards(player);
     }
 
-    /**
-     * Get the current immortal player
-     */
     public Player getCurrentImmortal() {
         if (currentImmortal == null) return null;
         return Bukkit.getPlayer(currentImmortal);
     }
 
-    /**
-     * Check if the game is currently active
-     */
     public boolean isGameActive() {
         return gameActive;
     }
 
-    /**
-     * Get number of players remaining
-     */
     public int getPlayersRemaining() {
         return activePlayers.size();
     }
@@ -289,16 +261,10 @@ public class LastImmortalManager implements Listener {
         return mace;
     }
 
-    /**
-     * Manually add a player to the active game
-     */
     public void addPlayer(Player player) {
         activePlayers.add(player.getUniqueId());
     }
 
-    /**
-     * Manually remove a player from the active game
-     */
     public void removePlayer(Player player) {
         activePlayers.remove(player.getUniqueId());
     }

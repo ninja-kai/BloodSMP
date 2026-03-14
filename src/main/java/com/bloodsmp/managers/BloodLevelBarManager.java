@@ -17,10 +17,6 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 
-/**
- * Maintains a persistent boss bar showing each player's blood level.
- * The bar fills from the minimum level (-5) to the maximum (10).
- */
 public class BloodLevelBarManager implements Listener {
 
     private final BloodSMP plugin;
@@ -55,7 +51,6 @@ public class BloodLevelBarManager implements Listener {
         if (bar != null) bar.removeAll();
     }
 
-    /** Call this whenever a player's blood level changes to refresh immediately. */
     public void refresh(Player player) {
         BossBar bar = bars.get(player.getUniqueId());
         if (bar == null) {

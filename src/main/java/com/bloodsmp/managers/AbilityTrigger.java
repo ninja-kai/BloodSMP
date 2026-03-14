@@ -12,10 +12,6 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-/**
- * Handles triggering abilities from command controls.
- * Each blood type and weapon registers their ability methods here.
- */
 public class AbilityTrigger {
 
     private final BloodSMP plugin;
@@ -74,9 +70,6 @@ public class AbilityTrigger {
         }
     }
 
-    /**
-     * Check if player has a pending ability 1 request (for command controls)
-     */
     public boolean hasAbility1Request(Player player) {
         Long requestTime = ability1Requests.get(player.getUniqueId());
         if (requestTime == null) return false;
@@ -90,9 +83,6 @@ public class AbilityTrigger {
         return true;
     }
 
-    /**
-     * Check if player has a pending ability 2 request (for command controls)
-     */
     public boolean hasAbility2Request(Player player) {
         Long requestTime = ability2Requests.get(player.getUniqueId());
         if (requestTime == null) return false;

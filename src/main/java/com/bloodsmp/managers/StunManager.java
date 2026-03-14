@@ -25,10 +25,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * Centralized stun system modeled after AltarSMP's bone cage.
- * Stunned players cannot move, attack, jump, use items, or interact (except eating).
- */
 public class StunManager implements Listener {
 
     private final BloodSMP plugin;
@@ -39,9 +35,6 @@ public class StunManager implements Listener {
         this.plugin = plugin;
     }
 
-    /**
-     * Stun a player for the given duration in ticks.
-     */
     public void stunPlayer(Player player, int durationTicks) {
         stunnedPlayers.put(
             player.getUniqueId(),
@@ -54,9 +47,6 @@ public class StunManager implements Listener {
         startStunBar(player, durationTicks);
     }
 
-    /**
-     * Check if a player is currently stunned.
-     */
     public boolean isStunned(Player player) {
         UUID uuid = player.getUniqueId();
         if (stunnedPlayers.containsKey(uuid)) {
@@ -70,9 +60,6 @@ public class StunManager implements Listener {
         return false;
     }
 
-    /**
-     * Remove stun from a player.
-     */
     public void removeStun(Player player) {
         stunnedPlayers.remove(player.getUniqueId());
         removeStunBar(player);
